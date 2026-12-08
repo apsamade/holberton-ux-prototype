@@ -7,7 +7,7 @@ This post documents the project in 3 parts:
 
 - Part 1 — Research ✅
 - Part 2 — Prototype ✅ (Figma mockups + clickable prototype)
-- Part 3 — Validate ✅ (persona-based walkthrough of the prototype; real user test kit ready)
+- Part 3 — Validate ✅ (persona-based walkthrough of the prototype, iteration 2 built with the fixes; real user test kit ready)
 
 ## 🧭 Overview
 **Product:** Spotify, desktop app. Spotify is great at recommending music based on what you already like, but finding music *for an activity* (studying, focusing) still relies on guessing from playlist titles.
@@ -521,6 +521,39 @@ Hugo starts from Home. **Lo-fi Beats** and **Peaceful Piano** are right there on
 | 5 | Larger badge text, and **“Mostly instrumental”** instead of *Some vocals* | Readability and ambiguity (Lina) |
 | 6 | Add a **title query path** (e.g. typing an artist) that keeps the All tab and shows the top song first | Hypothesis 4 (Karim) |
 | 7 | Wire up the Energy segments, the Songs tab and the bottom Play button | Inert controls |
+
+---
+
+## 🛠️ Iteration 2 — the Prototype with the Fixes
+I rebuilt the prototype in a copy of the Part 2 file, so version 1 stays available for comparison.
+
+- **Figma file (v2):** https://www.figma.com/design/wh68ECh8jRzcrib4aofIYQ/Spotify-UX-Case-Study-%E2%80%93-Alex-Focus-Search--Prototype-v2-?node-id=0-1
+- **Interactive prototype (v2):** https://www.figma.com/proto/wh68ECh8jRzcrib4aofIYQ/Spotify-UX-Case-Study-%E2%80%93-Alex-Focus-Search--Prototype-v2-?node-id=6-461&starting-point-node-id=6-461&scaling=scale-down&content-scaling=fixed
+
+| # | Change | How it looks in v2 |
+|---|---|---|
+| 1 | Every result card is clickable | Each of the 12 playlists now has its own page and its own “now playing” screen, with its own cover, badges and tracks. Every visible card, in every filter state, opens its page. |
+| 2 | No lyrics only sets Vocals | The filters are independent. Switching No lyrics on or off, picking **High** energy or **Upbeat** tempo gives one of 8 result screens, each showing only the playlists that match. Each active filter has a chip you can remove, and **Clear all** resets everything. |
+| 3 | Suggestions and Home tiles linked | All six autocomplete suggestions lead to results (*study music · no lyrics* opens the No lyrics results, *deep work · upbeat* the Upbeat ones). The Lo-fi Beats and Peaceful Piano tiles and library rows open their playlists. |
+| 4 | Tempo in words | The BPM slider became a segmented control: *Any / Calm / Steady / Upbeat / Fast*, with a hint “Upbeat = 110–129 BPM”. Badges and track lists read “Upbeat · 124 BPM”. |
+| 5 | Readable badges | Badge text is now 12 px with a larger colour dot and more padding, and *Some vocals* became **Mostly instrumental**. |
+| 6 | A title query path | Clicking the search bar now shows recent searches. *neon circuit* opens a song result on the **All** tab: the top song with its badges and a Play button, the matching songs, and the playlists it is featured in. |
+| 7 | Inert controls wired | Energy segments, the **Songs** tab (a song list you can play), the length menu (*Any length* / *Longer than 5 h* → empty state), and the Play button in the bottom player bar all work. |
+
+### Screens
+
+| | |
+|---|---|
+| ![Home](images/v2-01-home.png) **01 – Home** | ![Search opened](images/v2-02a-search-opened.png) **02a – Search opened (recent searches)** |
+| ![Autocomplete](images/v2-02-autocomplete.png) **02 – Smart autocomplete** | ![Results, no filter](images/v2-03-results-no-filter.png) **03 – Results, no filter (12 playlists)** |
+| ![No lyrics](images/v2-03-results-no-lyrics.png) **03 – No lyrics only** | ![No lyrics and Upbeat](images/v2-03-results-no-lyrics-upbeat.png) **03 – No lyrics + Upbeat** |
+| ![Length menu](images/v2-03-length-menu.png) **03 – Length menu** | ![Empty state](images/v2-07-empty.png) **07 – Empty state** |
+| ![Playlist page](images/v2-05-playlist.png) **05 – Playlist page** | ![Now playing](images/v2-06-playing.png) **06 – Now playing** |
+| ![Song result](images/v2-08-song-result.png) **08 – Song result “neon circuit”** | ![Songs tab](images/v2-09-songs-tab.png) **09 – Songs tab** |
+
+> How to try v2: click the **search bar** → **focus** → **deep work · upbeat** → switch **No lyrics** on → pick **High** energy → open the **Length** menu → **Longer than 5 h** → **Remove** → open any card → **Play**. Second path: search bar → **neon circuit** → **Play** on the top result.
+
+**What v2 still does not do:** only the values the test needs are wired (*Any* and *Upbeat* for tempo, *Any* and *High* for energy). *Calm*, *Steady*, *Fast*, *Low* and *Medium* are shown but not linked. Typing is simulated with the suggestion and recent-search rows.
 
 ---
 
