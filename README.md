@@ -297,7 +297,7 @@ My approach:
 ## 🔗 Figma Links
 
 - **Pixel-perfect mockups (Figma file, view only):** https://www.figma.com/design/5qmQEbGvEVzZ0JribbTIvT/Spotify-UX-Case-Study-%E2%80%93-Alex-Focus-Search--Prototype-?node-id=0-1
-- **Interactive prototype (clickable):** https://www.figma.com/proto/5qmQEbGvEVzZ0JribbTIvT/Spotify-UX-Case-Study-%E2%80%93-Alex-Focus-Search--Prototype-?node-id=2-23&starting-point-node-id=2-23&scaling=scale-down&content-scaling=fixed
+- **Interactive prototype (clickable):** https://www.figma.com/proto/5qmQEbGvEVzZ0JribbTIvT/Spotify-UX-Case-Study-%E2%80%93-Alex-Focus-Search--Prototype-?node-id=6-461&starting-point-node-id=6-461&scaling=scale-down&content-scaling=fixed
 - **Storyboard (Figma page):** https://www.figma.com/design/5qmQEbGvEVzZ0JribbTIvT/Spotify-UX-Case-Study-%E2%80%93-Alex-Focus-Search--Prototype-?node-id=3-246
 
 > How to try it: open the prototype link, then click the **search bar** → the **“focus · instrumental”** suggestion → the **No lyrics** switch → the **Electro Focus Flow** card → the green **Play** button. On the filtered results you can also open the **Length** dropdown to see the empty state.
@@ -348,7 +348,7 @@ Unchanged on purpose: Alex starts where he always starts. The only entry point h
 ![Home](./images/mockup-01-home.png)
 
 ### Screen 2 — Smart autocomplete
-As soon as Alex types “focus”, the dropdown puts **Activities & moods** above songs and artists. Each suggestion says it leads to **Playlists**, and a tip introduces the filters.
+As soon as Alex types “focus”, the dropdown puts **Activities & moods** above the usual text suggestions. Each suggestion says it leads to **Playlists**, and a tip introduces the filters.
 
 ![Smart autocomplete](./images/mockup-02-autocomplete.png)
 
@@ -382,7 +382,7 @@ If the filters are too strict (here: longer than 5 h), the page explains why the
 ## 🎨 Design Decisions
 
 **Look like the real product**
-The mockups reuse the Spotify desktop structure (left library, top search, bottom player, dark theme, green accent). Testers in Part 3 should react to the new patterns, not to a new interface.
+The mockups follow the current Spotify desktop app, rebuilt from my own screenshots of the app: Home button and search bar centred in the top bar, full-height “Your Library” panel with Create, result tabs (All, Playlists, Songs, Albums, Genres & Moods…), bottom player, dark theme and green accent. Testers in Part 3 should react to the new patterns, not to an unfamiliar interface.
 
 **Badges, not labels**
 Pill-shaped badges read as attributes, not copy. Each type has its own colour dot (green = vocals, blue = tempo, orange = energy, purple = length); a red dot flags vocals, which is the first thing Alex wants to exclude.
