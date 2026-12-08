@@ -9,6 +9,24 @@ This post documents the project in 3 parts:
 - Part 2 — Prototype ✅ (current, Figma mockups + clickable prototype)
 - Part 3 — Validate (next)
 
+## 🧭 Overview
+**Product:** Spotify, desktop app. Spotify is great at recommending music based on what you already like, but finding music *for an activity* (studying, focusing) still relies on guessing from playlist titles.
+
+**Problem:** the business wants users to stream more content. The research team framed the challenge as *“Improve how Spotify users find music to listen to.”*
+
+**User & audience:** Alex, a 28-year-old student who studies about 3 hours every evening and needs music without lyrics and with a motivating tempo. He stands for the large group of people who use music as a background for focus (students, developers, remote workers).
+
+## 👥 Roles & Responsibilities
+- **Me:** UX research (journey walkthrough, opportunities), ideation, storyboard, high-fidelity mockups, interactive prototype and this write-up.
+- **Fellow students:** challenged my ideas during the group discussion in Part 1 and will be the test participants in Part 3.
+- **Provided by the brief:** the three personas and their user journey maps (Holberton UX research materials).
+
+## 📏 Scope & Constraints
+- **Platform:** desktop app only (the mobile layout is kept in mind but not prototyped).
+- **No access to Spotify's data or code:** the tempo, energy and duration values shown in the mockups are realistic examples, not real Spotify data. Spotify does compute audio features such as tempo, energy and instrumentalness for its tracks, which is what would make the badges feasible.
+- **Tools:** Figma for mockups and prototype; no development.
+- **Time:** a short school project split into three parts (Research, Prototype, Validate), so the goal is one well-tested idea rather than a full redesign.
+
 ---
 
 # Part 1 — Research
@@ -303,6 +321,25 @@ Before building screens, I sketched the happy path as six low-fi panels to check
 
 ---
 
+## 🗂️ Information Architecture: What Changes on the Results Page
+
+The storyboard panels also served as my low-fi wireframes: they fixed *what* goes on each screen before I worked on *how* it looks. The biggest change is the order of the search results when the query describes an activity or a mood.
+
+| | Today (Part 1 walkthrough) | Redesign (activity or mood query) |
+|---|---|---|
+| 1 | Top result | Tabs, with **Playlists** selected |
+| 2 | Songs | **Filter panel**: No lyrics · Tempo · Energy · Length |
+| 3 | Artists | Active filter chips + Clear all |
+| 4 | Albums | **Playlists grid with badges** (vocals · BPM · energy · length) |
+| 5 | Playlists (3 visible, then “See all”) | Songs, artists and albums stay one tab away |
+
+**User flow (happy path):**
+`Home` → `Search: “focus”` → `Suggestion: focus · instrumental` → `Playlist results + filters` → `No lyrics / 110–140 BPM / High energy` → `Playlist page` → `Play`
+
+**Alternative path:** too many filters → **empty state** → remove one filter → back to the results.
+
+---
+
 ## 🧩 Key Screens in the Prototype
 
 ### Screen 1 — Home
@@ -366,6 +403,12 @@ The playlist card and the badge are Figma components (title, description, badge 
 The brief targets the desktop app. On a narrow screen the filter panel would collapse into a horizontal row of chips (kept in mind, not in scope to prototype).
 
 ---
+
+## 📚 Key Learnings from Part 2
+
+- **Sketch before pixels.** The storyboard showed that the empty state was missing: with several filters on, Alex can end up with zero results. I added screen 7 before building anything in high fidelity.
+- **Reuse what users already know.** Badges and filters are familiar patterns, so the prototype only adds information and does not ask the user to learn a new way of searching.
+- **A prototype is a set of hypotheses.** Every design decision above is a bet that has to be checked with real people, which is the job of Part 3.
 
 ## 🧪 What I Want to Validate in Part 3
 
