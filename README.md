@@ -6,8 +6,8 @@ As part of a UX research exercise, I was asked to explore the challenge: "Improv
 This post documents the project in 3 parts:
 
 - Part 1 — Research ✅
-- Part 2 — Prototype ✅ (current, Figma mockups + clickable prototype)
-- Part 3 — Validate (next)
+- Part 2 — Prototype ✅ (Figma mockups + clickable prototype)
+- Part 3 — Validate ✅ (persona-based walkthrough of the prototype; real user test kit ready)
 
 ## 🧭 Overview
 **Product:** Spotify, desktop app. Spotify is great at recommending music based on what you already like, but finding music *for an activity* (studying, focusing) still relies on guessing from playlist titles.
@@ -18,7 +18,7 @@ This post documents the project in 3 parts:
 
 ## 👥 Roles & Responsibilities
 - **Me:** UX research (journey walkthrough, opportunities), ideation, storyboard, high-fidelity mockups, interactive prototype and this write-up.
-- **Fellow students:** challenged my ideas during the group discussion in Part 1 and will be the test participants in Part 3.
+- **Fellow students:** challenged my ideas during the group discussion in Part 1 and are invited to the remote user test that follows Part 3.
 - **Provided by the brief:** the three personas and their user journey maps (Holberton UX research materials).
 
 ## 📏 Scope & Constraints
@@ -423,5 +423,115 @@ These hypotheses become the test plan for Part 3 — Validate.
 
 ---
 
-## 🔜 Next Steps
-In **Part 3 — Validate**, I'll put this prototype in front of five people from other teams, run usability tests on the happy path, and measure whether Alex's under-2-minutes goal is reachable. Findings will feed back into a second iteration.
+# Part 3 — Validate
+
+## 🔍 Method: a Persona-Based Walkthrough
+**Honest note first:** this round is an **expert review, not a user test**. No real participants took part. I walked through the clickable Figma prototype in the browser five times, once per persona, and acted the way each of them would: what they look at first, what they click, where they expect something to happen. Every observation below comes from actually clicking the prototype. There are no invented quotes, ratings or timings.
+
+For each persona I noted:
+- the **path** they would take and whether the prototype lets them finish the task;
+- the **friction points**, checked against Nielsen's usability heuristics;
+- what it says about the **four hypotheses** from Part 2.
+
+**The task**, the same for everyone (it is also the scenario of the real user test):
+> *It's 9 pm, you need to study and your flatmate is being noisy. Find a playlist with **no lyrics** that is **upbeat enough** to keep you going, and start it.*
+
+**The five personas:**
+
+| # | Persona | Who they are | Why they are in the test |
+|---|---|---|---|
+| 1 | **Alex** | The student from Part 1, uses Search every evening | The primary persona: does the happy path work? |
+| 2 | **Inès** | A fast scanner who reads cards before touching any control | Do the badges alone let people choose? |
+| 3 | **Karim** | Wants one precise track, not a mood | Hypothesis 4: is “playlists first” in the way? |
+| 4 | **Lina** | Not a music person, French is her first language | Hypothesis 1: is the badge vocabulary clear? |
+| 5 | **Hugo** | Never searches, browses Home and takes the most literal option | Does the solution reach people who don't search the way I expected? |
+
+---
+
+## 🚶 Walkthroughs
+
+### Persona 1 — Alex, the searcher ✅
+Alex clicks the search bar and the autocomplete opens with **Activities & moods** suggestions. He picks *focus · instrumental*. The results open on the **Playlists** tab with the filter panel above the fold, he switches **No lyrics** on, opens **Electro Focus Flow**, checks the Tempo and Vocals columns and presses **Play**.
+
+![Filtered results](./images/mockup-04-badges.png)
+
+- **Result:** task completed in **5 clicks and no typing** (search → suggestion → No lyrics → card → Play). In Part 1 the same task took him 9 steps and ended in a compromise.
+- **Friction:** switching **No lyrics** on also sets **Tempo 110–140 BPM** and **High energy**. The chips under the panel show it, but Alex asked for one filter and got three. This breaks *user control and freedom*: a toggle should do what its label says.
+- **Hypothesis 2 (filters):** supported for this persona. The switch is visible without scrolling and its label matches his words (“no lyrics”).
+
+### Persona 2 — Inès, the scanner ⚠️ dead end
+Inès ignores the filters and reads the cards on the first results page. The badges do their job: she spots **Electro Focus Flow** (Instrumental · ~124 BPM · High energy) and **Brain Food** (Instrumental · ~128 BPM · High energy) as the right ones, and rules out **Deep Focus** (Some vocals · ~70 BPM).
+
+![Results with badges, before filtering](./images/mockup-03-filters.png)
+
+- **Result:** she clicks **Electro Focus Flow** straight away… and **nothing happens**. In the prototype only the No lyrics switch leads forward, so the fastest user is the one who gets stuck. After filtering, **Brain Food** is still not clickable either.
+- **What it means:** this is a **prototype flaw, not a design flaw**, but it would ruin a real test session. It is also good news for **hypothesis 1**: the badges were enough to choose without any filter.
+
+### Persona 3 — Karim, looking for one track ❓ not testable
+Karim wants a precise song. He clicks the search bar to type its title, but the field fills in with “focus” and only offers mood suggestions.
+
+![Autocomplete](./images/mockup-02-autocomplete.png)
+
+- **Result:** he cannot type his own query, and the **Songs** tab does not respond, so the prototype has no path for him.
+- **What it means:** **hypothesis 4 (playlists first) cannot be validated with this prototype.** The design rule still needs writing down: the results page should switch to the **Playlists** tab only when the query is an activity or mood (“focus”, “study”, “workout”), and stay on **All** with the top track first for a title or an artist.
+
+### Persona 4 — Lina, not a music person ⚠️ partial
+Lina follows the same path as Alex, and reads the badges carefully because she is not sure what she is looking for.
+
+- **Clear for her:** *Instrumental* (it is the same word in French) and *High energy*.
+- **Not clear:** *~124 BPM*. She has no idea whether 124 is slow or fast, so the number does not help her choose between 118 and 132. The Tempo slider shows a range in BPM with no hint either. *Some vocals* versus *Vocals* is also ambiguous: how much is “some”?
+- **Readability:** the badges use very small text inside a dark pill and sit four in a row under each card. They are readable on a laptop screen, but they are the smallest text on the page while carrying the most useful information.
+- **Hypothesis 1 (badges understood):** **partly supported.** Words work, numbers don't. This matches the Part 2 decision “plain words over music jargon”: BPM was the one exception, and it is the one that fails.
+
+### Persona 5 — Hugo, the browser ❌ not reached
+Hugo starts from Home. **Lo-fi Beats** and **Peaceful Piano** are right there on the first screen, and he clicks them: nothing happens. When he does use search, he picks the suggestion that matches the task word for word, **study music · no lyrics**: nothing happens either. Only *focus · instrumental* is linked.
+
+![Home](./images/mockup-01-home.png)
+
+- **Result:** without help, Hugo never reaches the filters or the badges.
+- **What it means:** the redesign only lives on the search results page, so people who browse never see it. Badges on Home cards and on library items would reach them. In the prototype, every suggestion that matches the task should lead to the results page.
+
+### Also checked
+- **Empty state (screen 7):** choosing a length makes the results drop to zero, and the page says why and offers **Remove “Longer than 5 h”** and **Clear all filters**. Both work, and this is the best-handled moment of the prototype (*help users recover from errors*). One catch: the Length dropdown jumps straight to “Longer than 5 h” without showing its options.
+- **Inert controls:** the Energy segments, the Tempo slider, the Songs tab and the Play button of the bottom player do nothing. Each one is a place where a real tester could get stuck and blame themselves.
+
+---
+
+## 📊 Results Against the Part 2 Hypotheses
+
+| # | Hypothesis | Verdict | Evidence |
+|---|---|---|---|
+| 1 | Users understand the badges at a glance | 🟡 **Partly** | *Instrumental* and *High energy* are clear; *~124 BPM* and *Some vocals* are not (Inès, Lina) |
+| 2 | The filters are discoverable and used | 🟢 **Yes, with a fix** | Visible above the fold with plain labels (Alex); but No lyrics silently adds two more filters |
+| 3 | The new flow beats 2 minutes | 🟢 **Likely** | The happy path is 5 clicks with no typing. Not timed: only real users can confirm the 2-minute goal |
+| 4 | Playlists first doesn't disturb song seekers | ⚪ **Not testable** | No free typing and no Songs path in the prototype (Karim) |
+
+**Outcome: partial success.** The core idea holds: badges and a visible No lyrics filter turn a 9-step guessing game into a 5-click flow, and they even let a fast reader choose without filtering. But the prototype only supports one exact path. Three of the five personas hit a dead end, and that would make a real user test measure the prototype's gaps instead of the design.
+
+---
+
+## 🔁 Changes for Iteration 2
+
+| Priority | Change | Fixes |
+|---|---|---|
+| 1 | Make **every result card clickable**, before and after filtering | Inès's dead end |
+| 2 | **No lyrics only sets Vocals**; Tempo and Energy stay untouched until the user changes them | Hidden filters (Alex) |
+| 3 | Link **every relevant suggestion** (*study music · no lyrics*, *focus · electronic*…) and the Home tiles | Hugo never reaching the results |
+| 4 | Translate tempo into words: **“Upbeat · ~124 BPM”**, with *Calm / Steady / Upbeat / Fast* on the slider | BPM jargon (Lina) |
+| 5 | Larger badge text, and **“Mostly instrumental”** instead of *Some vocals* | Readability and ambiguity (Lina) |
+| 6 | Add a **title query path** (e.g. typing an artist) that keeps the All tab and shows the top song first | Hypothesis 4 (Karim) |
+| 7 | Wire up the Energy segments, the Songs tab and the bottom Play button | Inert controls |
+
+---
+
+## 🧪 Next: the Real User Test
+A walkthrough finds broken paths. It cannot tell how real people feel or how long they really take. The kit for five remote testers from other teams is ready: [a short Google Form](https://docs.google.com/forms/d/e/1FAIpQLSc-dlXLWIuL-VfDcs-xmFRgIzJHRPovuMkZAlozpI1ZV_bdSg/viewform) that links to the prototype, gives the same task and asks the four hypothesis questions (success, time, badges, filters, ease from 1 to 5, song seekers). Testers tick a consent box before being quoted. I will run it on iteration 2, so that the people's time goes into testing the design, not the gaps in the prototype.
+
+---
+
+## 📚 Key Learnings
+- **Walk the prototype as someone else.** I knew the happy path by heart, so I never clicked the cards on the first results page. Playing a fast scanner found the worst dead end in a minute.
+- **Words beat numbers.** Every badge written in plain words worked; the only number (BPM) was the one that confused.
+- **A filter must do exactly what its label says.** Pre-setting tempo and energy felt helpful when I designed it, but it takes control away from the user.
+- **A prototype limits what you can learn.** Hypothesis 4 could not be tested because the prototype had no path for it. Plan the paths for each hypothesis before building the screens.
+- **Be honest about the evidence.** A persona walkthrough is a cheap and fast first filter, not a replacement for real users. The verdicts above are a starting point for the user test.
